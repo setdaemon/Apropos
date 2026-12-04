@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apropos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f3eee4;
+      --paper-deep: #ebe4d6;
+      --ink: #1c1814;
+      --ink-soft: #3a342c;
+      --ink-mute: #6e675c;
+      --zh: #524c44;
+      --rule: #d6cdb8;
+      --accent: #8a3d32;
+      --accent-soft: #a0554a;
+      --focus: #8a3d32;
+      --measure: 60ch;
+      --page: var(--measure);
+      --font-en: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      --font-zh: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #1e1b17;
+        --paper-deep: #161410;
+        --ink: #ece6da;
+        --ink-soft: #d4cdc0;
+        --ink-mute: #9a9286;
+        --zh: #c4bdb0;
+        --rule: #3d382f;
+        --accent: #c57a6e;
+        --accent-soft: #d49288;
+        --focus: #d49288;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      font-size: 18px;
+      -webkit-text-size-adjust: 100%;
+      color-scheme: light dark;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(ellipse 80% 40% at 50% -8%, color-mix(in srgb, var(--paper-deep) 55%, transparent), transparent 70%);
+      font-family: var(--font-en);
+      font-optical-sizing: auto;
+      font-weight: 400;
+      font-size: 1.05rem;
+      line-height: 1.66;
+      font-kerning: normal;
+      font-variant-ligatures: common-ligatures;
+      font-variant-numeric: lining-nums proportional-nums;
+      text-rendering: optimizeLegibility;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+      hyphenate-limit-chars: 7 3 3;
+      min-height: 100vh;
+    }
+
+    ::selection {
+      background: color-mix(in srgb, var(--accent) 22%, var(--paper));
+      color: var(--ink);
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 0.18em;
+      text-decoration-thickness: 1px;
+      text-decoration-color: color-mix(in srgb, var(--ink) 28%, transparent);
+    }
+    a:hover { text-decoration-color: var(--accent); }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+      appearance: none;
+    }
+    button:focus { outline: none; }
+    button:focus-visible {
+      outline: 1px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(var(--page), calc(100% - 2.6rem));
+      margin: 0 auto;
+      padding: 2.4rem 0 5.5rem;
+    }
+
+    .all-zh {
+      position: fixed;
+      top: 0.9rem;
+      right: 1rem;
+      z-index: 4;
+      font-family: var(--font-zh);
+      font-size: 0.68rem;
+      line-height: 1;
+      letter-spacing: 0.08em;
+      color: var(--ink-mute);
+      background: color-mix(in srgb, var(--paper-deep) 80%, var(--paper));
+      padding: 0.32em 0.58em 0.34em;
+      border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+      border-radius: 3px;
+    }
+    .all-zh:hover,
+    .all-zh[aria-expanded="true"] {
+      color: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+      background: color-mix(in srgb, var(--accent) 8%, var(--paper));
+    }
+
+    .masthead {
+      max-width: var(--measure);
+      padding: 1.6rem 0 2.4rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .masthead__name {
+      margin: 0;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      text-indent: 0.42em;
+      color: var(--ink);
+    }
+
+    .toc {
+      margin: 1.35rem 0 0;
+    }
+    .toc ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .toc li {
+      margin: 0 0 0.35rem;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: var(--ink-soft);
+    }
+    .toc li:last-child { margin-bottom: 0; }
+    .toc a {
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+    .toc a:hover {
+      border-bottom-color: color-mix(in srgb, var(--ink) 30%, transparent);
+    }
+    .toc time {
+      display: inline-block;
+      margin-left: 0.85em;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      color: var(--ink-mute);
+    }
+
+    .chapter {
+      padding: 3.1rem 0 0;
+    }
+    .chapter + .chapter {
+      margin-top: 2.4rem;
+      padding-top: 3.1rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .chapter__head {
+      max-width: var(--measure);
+      margin-bottom: 2.15rem;
+    }
+
+    .chapter__no {
+      margin: 0 0 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      color: var(--accent);
+    }
+
+    .chapter__title {
+      margin: 0;
+      font-size: clamp(1.65rem, 3.4vw, 2.15rem);
+      font-weight: 600;
+      font-optical-sizing: auto;
+      line-height: 1.22;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+    }
+
+    .chapter__date {
+      margin: 0.85rem 0 0;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      color: var(--ink-mute);
+    }
+
+    .chapter__title-zh {
+      margin: 0;
+      font-family: var(--font-zh);
+      font-size: 1.05rem;
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--zh);
+      max-width: var(--measure);
+    }
+
+    .body { max-width: var(--measure); }
+
+    .graf {
+      margin: 0 0 1.35em;
+    }
+    .graf:last-child { margin-bottom: 0; }
+    .graf.is-open { margin-bottom: 1.7em; }
+    .graf.is-open:last-child { margin-bottom: 0; }
+
+    .graf__en {
+      margin: 0;
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
+    .zh-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-zh);
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      line-height: 1;
+      padding: 0.16em 0.45em 0.18em;
+      margin-left: 0.55em;
+      border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+      border-radius: 3px;
+      color: var(--ink-mute);
+      background: color-mix(in srgb, var(--paper-deep) 75%, var(--paper));
+      vertical-align: 0.18em;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .chapter__title .zh-btn {
+      margin-left: 0.55em;
+      vertical-align: 0.28em;
+      font-size: 0.68rem;
+      padding: 0.2em 0.5em 0.22em;
+    }
+    .zh-btn:hover,
+    .zh-btn[aria-expanded="true"] {
+      color: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+      background: color-mix(in srgb, var(--accent) 9%, var(--paper));
+    }
+
+    .zh {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-top: 0;
+      transition:
+        grid-template-rows 0.28s ease,
+        opacity 0.22s ease,
+        margin-top 0.28s ease;
+    }
+    .zh__inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+    .zh p {
+      margin: 0;
+      font-family: var(--font-zh);
+      font-size: 0.95rem;
+      font-weight: 400;
+      line-height: 1.8;
+      color: var(--zh);
+      text-align: justify;
+    }
+
+    .is-open > .zh,
+    .chapter__head.is-open .zh {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 0.8em;
+    }
+
+    .chapter__head .zh {
+      max-width: var(--measure);
+    }
+    .chapter__head.is-open .zh {
+      margin-top: 0.65em;
+      margin-bottom: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .zh { transition: none; }
+    }
+
+    .end {
+      margin: 3.4rem 0 0;
+      max-width: var(--measure);
+      border-top: 1px solid var(--rule);
+      padding-top: 1.15rem;
+    }
+    .end p {
+      margin: 0;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+    }
+
+    @media (max-width: 40rem) {
+      .graf__en,
+      .zh p { text-align: start; }
+      html { font-size: 17px; }
+      .wrap {
+        width: min(var(--page), calc(100% - 2rem));
+        padding-top: 3.2rem;
+      }
+      .all-zh {
+        top: 0.55rem;
+        right: 0.55rem;
+      }
+    }
+
+    @media print {
+      :root {
+        --paper: #fff;
+        --ink: #111;
+        --ink-soft: #222;
+        --ink-mute: #444;
+        --zh: #333;
+        --rule: #bbb;
+        --accent: #5c2a24;
+      }
+      html { font-size: 11pt; }
+      body {
+        background: #fff;
+        color: #111;
+        hyphens: manual;
+      }
+      .wrap {
+        width: auto;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+      }
+      .all-zh { display: none; }
+      .zh-btn { display: none; }
+      .zh { transition: none; }
+      a { text-decoration: none; }
+      .masthead { padding-top: 0; }
+    }
+  </style>
+</head>
+<body>
+  <button type="button" class="all-zh" id="toggle-all" aria-expanded="false">显示全部中文</button>
+
+  <div class="wrap">
+    <header class="masthead">
+      <p class="masthead__name">Apropos</p>
+      <nav class="toc" aria-label="Contents">
+        <ol>
+          <li>
+            <a href="#why-greenwich-brass-line-is-not-zero">Why Greenwich’s Brass Line Is Not Zero Longitude</a>
+            <time datetime="2026-12-05">5 December 2026</time>
+          </li>
+          <li>
+            <a href="#why-a4-is-210-297">Why A4 Is 210&nbsp;×&nbsp;297</a>
+            <time datetime="2026-12-04">4 December 2026</time>
+          </li>
+        </ol>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Newest chapter first. Insert later essays above the previous newest. -->
+      <article class="chapter" id="why-greenwich-brass-line-is-not-zero">
+        <header class="chapter__head">
+          <p class="chapter__no">II</p>
+          <h1 class="chapter__title">Why Greenwich’s Brass Line Is Not Zero Longitude<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="title-zh-2">中文</button></h1>
+          <div class="zh" id="title-zh-2" role="region" lang="zh-Hans" aria-hidden="true">
+            <div class="zh__inner">
+              <p class="chapter__title-zh">格林尼治的铜线上，为什么不是零经度</p>
+            </div>
+          </div>
+          <p class="chapter__date"><time datetime="2026-12-05">5 December 2026</time></p>
+        </header>
+
+        <div class="body">
+
+          <div class="graf">
+            <p class="graf__en">At the Royal Observatory in Greenwich, a brass line is set into the ground. Visitors like to stand with one foot on each side and have a photograph taken. The signs will tell you that this is the Prime Meridian of the world, the place from which longitude is counted. Open a satellite-navigation receiver, though, and the reading is usually not zero. Walk about 102 metres farther east, and the receiver will show zero longitude.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="g1-zh">中文</button></p>
+            <div class="zh" id="g1-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>伦敦格林尼治天文台的地上嵌着一条铜线。来参观的人喜欢两脚分开，分别站在线的两边拍照。旁边的说明会告诉你：这就是世界的本初子午线，经度从这里起算。可要是打开卫星定位，读数通常不是 0。再往东走大约 102 米，接收器才会显示零经度。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">Many people take this to mean that the line was drawn in the wrong place, or that the old survey was inaccurate. Others blame continental drift: the crust beneath the observatory has slowly shifted, they say, and the old line is therefore obsolete. Neither account gets to the point. The brass line was not drawn in error. It still marks the meridian chosen in 1884 as the world’s starting point for longitude.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="g2-zh">中文</button></p>
+            <div class="zh" id="g2-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>很多人会以为是线画偏了，或者当年测得不准。也有人把它归因于大陆漂移，觉得天文台所在的地壳慢慢挪了位置，旧线因此作废。这两种说法都没说到要点。那条铜线并没有画错。它仍然标着 1884 年被选定为世界经度起点的那条经线。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">Longitude is not like latitude. Latitude has a natural origin in the equator; longitude has no such starting point, and countries once used different zeros, so charts did not agree. In October 1884, delegates from twenty-five nations met in Washington and recommended that the meridian passing through the centre of the transit instrument at the Greenwich observatory be adopted as the common origin of longitude. The vote was 22 in favour, one against, and two abstentions. One reason often given is that nearly two-thirds of the world’s ships were already using charts based on Greenwich, so this choice would disrupt navigation least.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="g3-zh">中文</button></p>
+            <div class="zh" id="g3-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>经度不像纬度。纬度有赤道这个自然的起点，经度没有，以前各国各用各的零点，海图对不齐。1884 年 10 月，25 个国家的代表在华盛顿开会，建议把通过格林尼治天文台那台中星仪中心的经线，定为经度的公共起点。表决是 22 票赞成，1 票反对，2 票弃权。一个常被提到的理由是：当时世界上将近三分之二的船只已经在使用以格林尼治为起点的海图，改用这条线，对航运的冲击最小。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">The instrument is the Airy Transit Circle, designed in 1850 by George Biddell Airy, the seventh Astronomer Royal, and first used for observation on 4 January 1851. Its telescope can tilt only in the north–south direction, and was used to record the moment a star crossed due south. What counted as “due south” was fixed by the local plumb line: the direction in which gravity points was “down” at that place. The plane of the telescope was the astronomical prime meridian. The brass line on the ground marks that plane.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="g4-zh">中文</button></p>
+            <div class="zh" id="g4-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>这台仪器叫艾里中星仪，是第七任皇家天文学家乔治·比德尔·艾里（George Biddell Airy）在 1850 年设计的，1851 年 1 月 4 日第一次用来观测。望远镜只能沿着南北方向抬头低头，用来记下恒星经过正南的时刻。当时所谓的“正南”，是靠当地的铅垂线来定的：重力指的下方，就是这里的“下”。望远镜所在的那个平面，便是天文上的本初子午线。地上的铜线，标的就是这个平面。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">Satellite positioning today does not follow this method. It treats the Earth as a smooth sphere, slightly flattened at the poles—more precisely, as an ellipsoid of revolution—with its origin near the Earth’s centre of mass. In that model, “up” is the direction perpendicular to the ellipsoid, and it need not coincide with the local plumb line. Nearby terrain and uneven density underground can tilt the direction of gravity by a small amount. This tilt is called the deflection of the vertical: the inclination of the plumb line relative to the ellipsoid’s normal.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="g5-zh">中文</button></p>
+            <div class="zh" id="g5-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>今天的卫星定位不走这套办法。它把地球看成一个两端略扁的光滑球体，更准确地说，是一个旋转椭球，原点放在地球质量中心附近。在这个模型里，“上”是垂直于椭球面的方向，并不保证和当地铅垂线重合。附近的地形、地下密度不均匀，都会让重力的方向偏一点点。这个偏差叫垂线偏差：铅垂线相对于椭球面法线的倾斜。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">At Greenwich, that tilt in the east–west direction is a little more than five seconds of arc. A 2015 study in the Journal of Geodesy reported that, in the satellite and international terrestrial reference frames used today, the Airy Transit Circle stands at about 0° 00′ 05.3″ west; the ground trace of zero longitude lies some 102 metres east of the telescope. The old line was not drawn crooked. The two zeros were never defined in the same way.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="g6-zh">中文</button></p>
+            <div class="zh" id="g6-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>在格林尼治，这个倾斜在东西方向上大约是 5 角秒出头。2015 年，《大地测量学杂志》（Journal of Geodesy）上的一项研究指出：按今天卫星定位和国际地球参考框架来读，艾里中星仪大约位于西经 0 度 0 分 5.3 秒；零经度在地面上的痕迹，在望远镜东边约 102 米。这不是谁把旧线画歪了，而是两种“零”本来就不是用同一种方法定义的。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">So this is not a case of Greenwich having been marked in the wrong place, nor of the Earth having carried the observatory away. The crust does move, but only by a few centimetres a year, which cannot explain 102 metres. The old line was fixed by local gravity; the new zero is fixed by the Earth’s overall geometric shape. What differs is the definition. There is one further point, easily confused: although the traces on the ground are offset, the orientation of the meridian plane used to measure Universal Time has remained essentially unchanged. In short, the line visitors straddle is still where it was; what changed is how “zero longitude” was later defined.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="g7-zh">中文</button></p>
+            <div class="zh" id="g7-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>所以，不要把这件事看成“格林尼治标错了地方”，也不要把它说成地球把天文台挪走了。地壳当然在动，可那是每年几厘米的量级，解释不了这 102 米。旧线按当地重力来定，新的零按地球整体的几何形状来定，差的是定义。还有一个容易混的地方：地面上的线虽然错开了一截，用来计量世界时的那个子午面，取向基本上没有改变。简单说就是：游客跨着的那条线还在原处，变的是后来如何定义“零经度”。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">Stand on that brass line, and you are still standing at the origin of longitude chosen in 1884. If a phone does not read zero, it is not because the line has been retired. It is because today’s positioning systems are answering the same question with a different geometry.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="g8-zh">中文</button></p>
+            <div class="zh" id="g8-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>站在那条铜线上，你站的仍是 1884 年选定的世界经度起点。手机上不是 0，并不是这条线作废了，而是今天的定位系统在用另一种几何，回答同一个问题。</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+      <article class="chapter" id="why-a4-is-210-297">
+        <header class="chapter__head">
+          <p class="chapter__no">I</p>
+          <h1 class="chapter__title">Why A4 Is 210&nbsp;×&nbsp;297<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="title-zh-1">中文</button></h1>
+          <div class="zh" id="title-zh-1" role="region" lang="zh-Hans" aria-hidden="true">
+            <div class="zh__inner">
+              <p class="chapter__title-zh">A4 为什么是 210×297</p>
+            </div>
+          </div>
+          <p class="chapter__date"><time datetime="2026-12-04">4 December 2026</time></p>
+        </header>
+
+        <div class="body">
+
+          <div class="graf">
+            <p class="graf__en">The most familiar sheet in the drawer has 210&nbsp;×&nbsp;297 millimeters written along the edge. Neither number is round, and neither looks like a casual 20 by 30 centimeters. Many people take this for a size that an international standard simply happened to set down, or for a sheet that is merely a little narrower than the Letter paper common in the United States. Neither account gets to the point. The two numbers look awkward not because someone failed to tidy them up, but because whole-number sides cannot preserve something more important.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="p1-zh">中文</button></p>
+            <div class="zh" id="p1-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>抽屉里最常见的那张纸，边上写着 210×297 毫米。两个数字都不整，也不像随手取的 20 厘米乘 30 厘米。很多人会把它当成国际标准里随便定下的尺寸，或者只是比美国常用的 Letter 纸稍窄一点。这两种说法都没说到要点。这两个数字看起来别扭，不是因为谁没算整齐，而是因为整数边长保不住一件更要紧的事。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">People usually assume that the length and width of a sheet are merely a matter of habit. A4 here, Letter there, like different voltages or different plugs, each place going its own way. When a document printed from abroad has its footer cropped now and then, the trouble is often put down to a mismatch of standards and left at that. But the two uneven numbers on A4 were not chosen because someone first took a liking to two nearly round integers and then wrote them into a standard.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="p2-zh">中文</button></p>
+            <div class="zh" id="p2-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>人们通常觉得，纸的长宽不过是习惯。这边用 A4，那边用 Letter，就像电压不同、插头不同，各过各的。打印一份从国外来的文件，页脚偶尔会被切掉，也常被归到“规格不统一”里了事。可 A4 这两个不整的数字，并不是有人先看中了两个差不多的整数，再写进标准里。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">Set the millimeters aside. Take a rectangular sheet and fold it in half along the long side, then fold it again. With an ordinary rectangle, each fold changes the proportions: sometimes the sheet grows longer and thinner, sometimes it draws closer to a square. If you want the paper, once folded, to look as it did before, only smaller, the ratio of length to width cannot be chosen at random.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="p3-zh">中文</button></p>
+            <div class="zh" id="p3-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>先不管毫米。把一张长方形的纸沿长边对折，再对折。一般的长方形，每折一次，胖瘦就会变：有时更瘦长，有时更接近正方形。如果你希望折完以后，纸看起来还是原来那副模样，只是变小了，长和宽的比就不能随便取。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">Only one ratio will do it: the long side must be the short side times the square root of two (√2), about 1.414 times as long. After the fold, the old short side becomes the new long side, and half of the old long side becomes the new short side; the ratio is still exactly the square root of two. The shape does not change. This is not an approximation; it is a property unique to this proportion. Any other ratio—three to two, for instance—changes shape after a single fold. It is like reducing the same picture so that nothing is cropped and no margin is left blank. The comparison, though, only accounts for the match in shape. The paper is being cut in half, not scaled at will.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="p4-zh">中文</button></p>
+            <div class="zh" id="p4-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>只有一种比例做得到：长边是短边的根号二（√2）倍，大约是 1.414 倍。对折之后，原来的短边变成新的长边，原来的长边一半变成新的短边，比例恰好还是根号二。形状不变。这不是近似，是这种比例独有的性质。别的比，比如 3 比 2，对折一次，形状就会改。这就像同一张图，缩小以后既不裁边、也不留白。不过这个比方只说明形状对得上，纸其实是对半切开，不是任意缩放。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">This property had already been written down at least as early as the eighteenth century. On 25 October 1786, Georg Christoph Lichtenberg, a professor of physics at Göttingen, wrote a letter to his colleague Johann Beckmann. In it he said he had set his students a problem: to find a sheet of paper that, folded into folio, quarto, and octavo, would remain similar in shape at every size. The answer he arrived at was that the short side stands to the long side as 1 to the square root of two—the same relation as the side of a square to its diagonal. He also noticed that an ordinary writing sheet he had on hand was already close to this proportion. He did not invent the A4 that came later; he only made the ratio clear. For a long time afterward, the idea still did not become a working industrial standard.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="p5-zh">中文</button></p>
+            <div class="zh" id="p5-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>这个性质至少在十八世纪就已经被写下来。1786 年 10 月 25 日，哥廷根的物理学教授格奥尔格·克里斯托夫·利希滕贝格（Georg Christoph Lichtenberg）给同事约翰·贝克曼（Johann Beckmann）写过一封信。他在信里说，自己给学生出过一道题：找出一种纸，对折成对开、四开、八开之后，各张仍然彼此相似。他得到的答案是：短边与长边之比是 1 比根号二，也就像正方形的边和它的对角线。他还发现，自己手头一张普通书写纸差不多已经是这个比例。他并没有制定后来的 A4，只是把这个比例说清楚了。不过这套想法后来很长时间都没有变成工业上通行的标准。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">What finally set this ratio into the metric system, and made a usable series of sizes out of it, was a matter for the early twentieth century. The German engineer Walter Porstmann’s method was this: do not force the sides into whole centimeters; make the area a whole number instead. The largest sheet, called A0, is given an area of one square meter, while the sides keep the ratio of 1 to the square root of two. Rounded to whole millimeters, the sides are 841 and 1189. They look uneven, but the area is whole. Fold along the long side and you get A1; fold again and you get A2, then A3. The fourth fold is A4. By this rule, its area is one-sixteenth of a square meter.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="p6-zh">中文</button></p>
+            <div class="zh" id="p6-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>真正把这个比例嵌进公制、做成一套能用的规格，是二十世纪初的事。德国工程师瓦尔特·波尔斯特曼（Walter Porstmann）给出的办法是：不让边长凑成整厘米，而让面积成为整的。最大的一张叫 A0，面积定为一平方米，长宽仍保持 1 比根号二。取成整毫米后，边长就是 841 和 1189。看起来不整，可面积是整的。沿长边对折，得到 A1；再折，得到 A2、A3。折到第四次，就是 A4。按这个规则，它的面积是一平方米的十六分之一。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">Written as whole millimeters, the sides are 210&nbsp;×&nbsp;297. These two numbers were not chosen first and then declared to be close to the square root of two. They are what remains after the square root of two and one square meter have been calculated, then rounded. The square root of two is an irrational number: it cannot be written as a ratio of two integers, so both sides cannot be whole centimeters at once. To keep the shape unchanged after folding, and still join the system to the metric standard, the only course is to let the area come out whole and leave the “unevenness” to the sides. In short: fix the ratio first, then fix one square meter; A4 is the sheet you have after four folds.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="p7-zh">中文</button></p>
+            <div class="zh" id="p7-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>把边长写成整毫米，便是 210×297。这两个数不是先被选中，再硬说成接近根号二。它们是根号二和一平方米算完，再取整之后剩下的结果。根号二是无理数，也就是写不成两个整数相除的比，所以两边不可能同时是整厘米。要保住对折后形状不变，又要把这套规格接进公制，就只能让面积取整，把“不整”留给边长。简单说就是：先定比例，再定一平方米，A4 是对折四次后得到的那一张。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">On 18 August 1922, the German Institute for Standardization published the standard DIN 476, writing this series into it. In May 1975, the International Organization for Standardization took it into ISO 216. The A4 in everyday use in most of the world follows this line.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="p8-zh">中文</button></p>
+            <div class="zh" id="p8-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>1922 年 8 月 18 日，德国标准化协会公布了标准 DIN 476，把这套系列写了进去。1975 年 5 月，国际标准化组织把它收进 ISO 216。今天世界上大多数地方日常用的 A4，走的就是这条线。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">So do not take 210 and 297 as “almost whole numbers, nudged a little.” If you began with 200&nbsp;×&nbsp;300, the ratio would be 1.5, and after a fold it would no longer be 1.5. Nor should the difference between A4 and Letter be described as a difference of habit alone. Letter is 8.5&nbsp;×&nbsp;11 inches, about 216&nbsp;×&nbsp;279 millimeters: a little wider and a little shorter than A4, with a ratio of about 1.294. The two sheets fail to line up for reasons that go beyond a few millimeters. When you fold, enlarge, or reduce, one side often gains a blank margin, and the other may be cut off. In the A series, neighboring sizes can be scaled by folding, so the type area still lines up: there is no need to leave a blank on one side and crop the other.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="p9-zh">中文</button></p>
+            <div class="zh" id="p9-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>所以，别把 210 和 297 看成“差不多是整数，又稍微调了一下”。如果先定 200×300，比例是 1.5，对折以后就不再是 1.5。也别把 A4 和 Letter 的差别只说成习惯不同。Letter 是 8.5×11 英寸，约 216×279 毫米，比 A4 略宽、略短，比例大约是 1.294。两张纸对不齐，不只是差了几毫米。对折、放大或缩印的时候，一边往往会多出空白，另一边则可能被切掉。A 系列里，相邻两号可以按对折来缩放，版面对得上，不必一边留白、一边裁掉。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">There is one further detail, easily overlooked. The sides in the standard are given in whole millimeters, so the A0 written into the standard is 841&nbsp;×&nbsp;1189 millimeters, and the product is slightly less than a full square meter. One square meter is the starting point of the design, not the area of every finished sheet down to the last decimal place.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="p10-zh">中文</button></p>
+            <div class="zh" id="p10-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>还有一个容易忽略的细节。标准里的边长是整毫米，因此写进标准的 A0 是 841×1189 毫米，乘起来会略小于整整一平方米。一平方米是设计时的出发点，不是裁切后每一张纸都精确到最后一位的面积。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">Once this is clear, those two awkward numbers no longer look like an arbitrary decree in a standard. A4 is not “more or less 21 centimeters by 30.” It is the sheet that remains after a piece of paper with an area of one square meter, and sides in the ratio of the square root of two, has been folded four times. What looks uneven is the count in millimeters. What is whole is the proportion that runs from A0 down to A4.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="p11-zh">中文</button></p>
+            <div class="zh" id="p11-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>弄清这一点，那两个别扭的数字就不再像标准里的任意规定。A4 不是“差不多 21 厘米乘 30 厘米”。它是一张面积定为一平方米、长宽比为根号二的纸，对折四次之后剩下的那一张。看起来不整的是毫米数；整的，是那条从 A0 传到 A4 的比例。</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </article>
+    </main>
+
+    <footer class="end">
+      <p>Apropos</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var allBtn = document.getElementById("toggle-all");
+
+      function buttons() {
+        return Array.prototype.slice.call(document.querySelectorAll("[data-zh-toggle]"));
+      }
+
+      function setOpen(btn, open) {
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        var id = btn.getAttribute("aria-controls");
+        var panel = id ? document.getElementById(id) : null;
+        var host = btn.closest(".graf, .chapter__head");
+        if (host) host.classList.toggle("is-open", open);
+        if (panel) {
+          panel.setAttribute("aria-hidden", open ? "false" : "true");
+          if ("inert" in panel) panel.inert = !open;
+        }
+      }
+
+      function allAreOpen() {
+        var list = buttons();
+        return list.length > 0 && list.every(function (btn) {
+          return btn.getAttribute("aria-expanded") === "true";
+        });
+      }
+
+      function syncAll() {
+        var open = allAreOpen();
+        allBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        allBtn.textContent = open ? "隐藏全部中文" : "显示全部中文";
+      }
+
+      document.addEventListener("click", function (event) {
+        var btn = event.target.closest("[data-zh-toggle]");
+        if (!btn) return;
+        setOpen(btn, btn.getAttribute("aria-expanded") !== "true");
+        syncAll();
+      });
+
+      allBtn.addEventListener("click", function () {
+        var open = !allAreOpen();
+        buttons().forEach(function (btn) { setOpen(btn, open); });
+        syncAll();
+      });
+    })();
+  </script>
+</body>
+</html>
