@@ -2,4 +2,4 @@
 
 This repository holds the Apropos article archive. Each article is English text, and every paragraph has a click-to-reveal Chinese translation. The newest chapter is at the top.
 
-Open `index.html` to read the archive.
+Open `apropos.html` to read the archive.
