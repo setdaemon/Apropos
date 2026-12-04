@@ -23,6 +23,7 @@
       --page: var(--measure);
       --font-en: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
       --font-zh: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+      --nav-width: 17.75rem;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -128,7 +129,7 @@
 
     .masthead {
       max-width: var(--measure);
-      padding: 1.6rem 0 2.4rem;
+      padding: 0.4rem 0 1.6rem;
       border-bottom: 1px solid var(--rule);
     }
 
@@ -142,34 +143,156 @@
       color: var(--ink);
     }
 
-    .toc {
-      margin: 1.35rem 0 0;
+
+
+    .nav-toggle {
+      position: fixed;
+      top: 0.9rem;
+      left: 1rem;
+      z-index: 6;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45em;
+      font-size: 0.68rem;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+      background: color-mix(in srgb, var(--paper-deep) 80%, var(--paper));
+      padding: 0.36em 0.62em 0.38em;
+      border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+      border-radius: 3px;
     }
-    .toc ol {
+    .nav-toggle:hover,
+    .nav-toggle[aria-expanded="true"] {
+      color: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+      background: color-mix(in srgb, var(--accent) 8%, var(--paper));
+    }
+    .nav-toggle__mark {
+      display: block;
+      width: 0.72em;
+      height: 0.62em;
+      background:
+        linear-gradient(currentColor, currentColor) 0 0 / 100% 1px no-repeat,
+        linear-gradient(currentColor, currentColor) 0 50% / 100% 1px no-repeat,
+        linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+    }
+    body.is-nav-open .nav-toggle { visibility: hidden; }
+
+    .nav-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 7;
+      background: color-mix(in srgb, var(--ink) 22%, transparent);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    body.is-nav-open .nav-backdrop {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 8;
+      display: flex;
+      flex-direction: column;
+      width: min(var(--nav-width), 88vw);
+      height: 100%;
+      height: 100dvh;
+      color: var(--ink);
+      background: var(--paper-deep);
+      border-right: 1px solid var(--rule);
+      padding: 1.05rem 0 1.6rem;
+      overflow: auto;
+      transform: translateX(-105%);
+      visibility: hidden;
+      transition: transform 0.28s ease, visibility 0.28s ease;
+      hyphens: none;
+      -webkit-hyphens: none;
+    }
+    body.is-nav-open .nav {
+      transform: translateX(0);
+      visibility: visible;
+    }
+
+    .nav__head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin: 0 1.15rem 0.9rem;
+      padding: 0.15rem 0 0.85rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .nav__label {
+      margin: 0;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      text-indent: 0.28em;
+      color: var(--ink);
+    }
+    .nav__close {
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-mute);
+      padding: 0.15em 0.2em;
+    }
+    .nav__close:hover { color: var(--accent); }
+
+    .nav ol {
       list-style: none;
       margin: 0;
-      padding: 0;
+      padding: 0 0.7rem;
     }
-    .toc li {
-      margin: 0 0 0.35rem;
-      font-size: 0.92rem;
-      line-height: 1.5;
+    .nav li { margin: 0; }
+    .nav a {
+      display: block;
+      text-decoration: none;
+      padding: 0.7rem 0.5rem;
+      border-radius: 3px;
       color: var(--ink-soft);
     }
-    .toc li:last-child { margin-bottom: 0; }
-    .toc a {
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
+    .nav a:hover { background: color-mix(in srgb, var(--paper) 70%, transparent); }
+    .nav a.is-current {
+      color: var(--ink);
+      background: color-mix(in srgb, var(--paper) 85%, transparent);
     }
-    .toc a:hover {
-      border-bottom-color: color-mix(in srgb, var(--ink) 30%, transparent);
+    .nav__no {
+      display: block;
+      margin: 0 0 0.22rem;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      color: var(--accent);
     }
-    .toc time {
-      display: inline-block;
-      margin-left: 0.85em;
-      font-size: 0.78rem;
+    .nav__title {
+      display: block;
+      font-size: 0.92rem;
+      line-height: 1.4;
+    }
+    .nav time {
+      display: block;
+      margin-top: 0.28rem;
+      font-size: 0.72rem;
       letter-spacing: 0.04em;
       color: var(--ink-mute);
+    }
+
+    @media (min-width: 70rem) {
+      .nav-backdrop { display: none; }
+      body.is-nav-open { padding-left: var(--nav-width); }
+    }
+
+    @media (max-width: 69.99rem) {
+      body.is-nav-open { overflow: hidden; }
     }
 
     .chapter {
@@ -307,7 +430,9 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .zh { transition: none; }
+      .zh,
+      .nav,
+      .nav-backdrop { transition: none; }
     }
 
     .end {
@@ -336,6 +461,10 @@
         top: 0.55rem;
         right: 0.55rem;
       }
+      .nav-toggle {
+        top: 0.55rem;
+        left: 0.55rem;
+      }
     }
 
     @media print {
@@ -360,8 +489,12 @@
         margin: 0;
         padding: 0;
       }
-      .all-zh { display: none; }
+      .all-zh,
+      .nav-toggle,
+      .nav-backdrop,
+      .nav,
       .zh-btn { display: none; }
+      body.is-nav-open { padding-left: 0; overflow: visible; }
       .zh { transition: none; }
       a { text-decoration: none; }
       .masthead { padding-top: 0; }
@@ -369,23 +502,41 @@
   </style>
 </head>
 <body>
+  <button type="button" class="nav-toggle" id="toggle-nav" aria-expanded="false" aria-controls="site-nav">
+    <span class="nav-toggle__mark" aria-hidden="true"></span>
+    Contents
+  </button>
   <button type="button" class="all-zh" id="toggle-all" aria-expanded="false">显示全部中文</button>
+
+  <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+  <aside class="nav" id="site-nav" aria-hidden="true">
+    <div class="nav__head">
+      <p class="nav__label">Contents</p>
+      <button type="button" class="nav__close" id="close-nav">Hide</button>
+    </div>
+    <nav aria-label="Articles">
+      <ol>
+        <li>
+          <a href="#why-greenwich-brass-line-is-not-zero">
+            <span class="nav__no">II</span>
+            <span class="nav__title">Why Greenwich’s Brass Line Is Not Zero Longitude</span>
+            <time datetime="2026-12-05">5 December 2026</time>
+          </a>
+        </li>
+        <li>
+          <a href="#why-a4-is-210-297">
+            <span class="nav__no">I</span>
+            <span class="nav__title">Why A4 Is 210&nbsp;×&nbsp;297</span>
+            <time datetime="2026-12-04">4 December 2026</time>
+          </a>
+        </li>
+      </ol>
+    </nav>
+  </aside>
 
   <div class="wrap">
     <header class="masthead">
       <p class="masthead__name">Apropos</p>
-      <nav class="toc" aria-label="Contents">
-        <ol>
-          <li>
-            <a href="#why-greenwich-brass-line-is-not-zero">Why Greenwich’s Brass Line Is Not Zero Longitude</a>
-            <time datetime="2026-12-05">5 December 2026</time>
-          </li>
-          <li>
-            <a href="#why-a4-is-210-297">Why A4 Is 210&nbsp;×&nbsp;297</a>
-            <time datetime="2026-12-04">4 December 2026</time>
-          </li>
-        </ol>
-      </nav>
     </header>
 
     <main>
@@ -396,7 +547,7 @@
           <h1 class="chapter__title">Why Greenwich’s Brass Line Is Not Zero Longitude<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="title-zh-2">中文</button></h1>
           <div class="zh" id="title-zh-2" role="region" lang="zh-Hans" aria-hidden="true">
             <div class="zh__inner">
-              <p class="chapter__title-zh">格林尼治的铜线上，为什么不是零经度</p>
+              <p class="chapter__title-zh">格林尼治的铜线为什么不是零经度</p>
             </div>
           </div>
           <p class="chapter__date"><time datetime="2026-12-05">5 December 2026</time></p>
@@ -444,7 +595,7 @@
             <p class="graf__en">Satellite positioning today does not follow this method. It treats the Earth as a smooth sphere, slightly flattened at the poles—more precisely, as an ellipsoid of revolution—with its origin near the Earth’s centre of mass. In that model, “up” is the direction perpendicular to the ellipsoid, and it need not coincide with the local plumb line. Nearby terrain and uneven density underground can tilt the direction of gravity by a small amount. This tilt is called the deflection of the vertical: the inclination of the plumb line relative to the ellipsoid’s normal.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="g5-zh">中文</button></p>
             <div class="zh" id="g5-zh" role="region" lang="zh-Hans" aria-hidden="true">
               <div class="zh__inner">
-                <p>今天的卫星定位不走这套办法。它把地球看成一个两端略扁的光滑球体，更准确地说，是一个旋转椭球，原点放在地球质量中心附近。在这个模型里，“上”是垂直于椭球面的方向，并不保证和当地铅垂线重合。附近的地形、地下密度不均匀，都会让重力的方向偏一点点。这个偏差叫垂线偏差：铅垂线相对于椭球面法线的倾斜。</p>
+                <p>今天的卫星定位不走这套办法。它把地球看成一个两端略扁的光滑球体，更准确地说，是一个旋转椭球，原点放在地球质量中心附近。在这个模型里，“上”是垂直于椭球面的方向，并不保证和当地铅垂线重合。附近的地形、地下密度不均匀，都会让重力的方向偏一点点。铅垂线因此不会正好垂直于那个光滑椭球面。这个偏差叫垂线偏差。</p>
               </div>
             </div>
           </div>
@@ -453,7 +604,7 @@
             <p class="graf__en">At Greenwich, that tilt in the east–west direction is a little more than five seconds of arc. A 2015 study in the Journal of Geodesy reported that, in the satellite and international terrestrial reference frames used today, the Airy Transit Circle stands at about 0° 00′ 05.3″ west; the ground trace of zero longitude lies some 102 metres east of the telescope. The old line was not drawn crooked. The two zeros were never defined in the same way.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="g6-zh">中文</button></p>
             <div class="zh" id="g6-zh" role="region" lang="zh-Hans" aria-hidden="true">
               <div class="zh__inner">
-                <p>在格林尼治，这个倾斜在东西方向上大约是 5 角秒出头。2015 年，《大地测量学杂志》（Journal of Geodesy）上的一项研究指出：按今天卫星定位和国际地球参考框架来读，艾里中星仪大约位于西经 0 度 0 分 5.3 秒；零经度在地面上的痕迹，在望远镜东边约 102 米。这不是谁把旧线画歪了，而是两种“零”本来就不是用同一种方法定义的。</p>
+                <p>在格林尼治，这个倾斜在东西方向上大约是 5 角秒出头。2015 年，《大地测量学杂志》（Journal of Geodesy）上的一项研究指出：按今天的卫星定位，以及它所用的国际地球参考框架来算，艾里中星仪大约在西经 0 度 0 分 5.3 秒；地面上读数为零的那条经线，在望远镜东边约 102 米。这不是谁把旧线画歪了，而是两种“零”本来就不是用同一种方法定义的。</p>
               </div>
             </div>
           </div>
@@ -471,7 +622,7 @@
             <p class="graf__en">Stand on that brass line, and you are still standing at the origin of longitude chosen in 1884. If a phone does not read zero, it is not because the line has been retired. It is because today’s positioning systems are answering the same question with a different geometry.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="g8-zh">中文</button></p>
             <div class="zh" id="g8-zh" role="region" lang="zh-Hans" aria-hidden="true">
               <div class="zh__inner">
-                <p>站在那条铜线上，你站的仍是 1884 年选定的世界经度起点。手机上不是 0，并不是这条线作废了，而是今天的定位系统在用另一种几何，回答同一个问题。</p>
+                <p>站在那条铜线上，你站的仍是 1884 年选定的世界经度起点。手机上读数不是 0，并不是这条线作废了，而是今天的定位系统换了一套几何方法，来回答同一个问题。</p>
               </div>
             </div>
           </div>
@@ -604,6 +755,83 @@
   <script>
     (function () {
       var allBtn = document.getElementById("toggle-all");
+      var nav = document.getElementById("site-nav");
+      var navBtn = document.getElementById("toggle-nav");
+      var closeBtn = document.getElementById("close-nav");
+      var backdrop = document.getElementById("nav-backdrop");
+      var wide = window.matchMedia("(min-width: 70rem)");
+      var navKey = "apropos-nav";
+
+      function setNav(open) {
+        document.body.classList.toggle("is-nav-open", open);
+        navBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        nav.setAttribute("aria-hidden", open ? "false" : "true");
+        if (backdrop) backdrop.hidden = !open || wide.matches;
+        if ("inert" in nav) nav.inert = !open;
+        try { localStorage.setItem(navKey, open ? "open" : "closed"); } catch (err) {}
+      }
+
+      function readNavPref() {
+        try { return localStorage.getItem(navKey); } catch (err) { return null; }
+      }
+
+      function initNav() {
+        var saved = readNavPref();
+        if (saved === "open") setNav(true);
+        else if (saved === "closed") setNav(false);
+        else setNav(wide.matches);
+      }
+
+      navBtn.addEventListener("click", function () {
+        setNav(!document.body.classList.contains("is-nav-open"));
+      });
+      closeBtn.addEventListener("click", function () {
+        setNav(false);
+        navBtn.focus();
+      });
+      backdrop.addEventListener("click", function () {
+        setNav(false);
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && document.body.classList.contains("is-nav-open")) {
+          setNav(false);
+          navBtn.focus();
+        }
+      });
+      nav.addEventListener("click", function (event) {
+        var link = event.target.closest("a[href^='#']");
+        if (!link) return;
+        if (!wide.matches) setNav(false);
+      });
+      if (wide.addEventListener) wide.addEventListener("change", function () {
+        if (backdrop) backdrop.hidden = !document.body.classList.contains("is-nav-open") || wide.matches;
+      });
+
+      var navLinks = Array.prototype.slice.call(nav.querySelectorAll("a[href^='#']"));
+      if ("IntersectionObserver" in window && navLinks.length) {
+        var observed = navLinks.map(function (link) {
+          return document.querySelector(link.getAttribute("href"));
+        }).filter(Boolean);
+        var currentId = null;
+        function mark(id) {
+          if (id === currentId) return;
+          currentId = id;
+          navLinks.forEach(function (link) {
+            link.classList.toggle("is-current", link.getAttribute("href") === "#" + id);
+          });
+        }
+        var observer = new IntersectionObserver(function (entries) {
+          var visible = entries.filter(function (entry) { return entry.isIntersecting; });
+          if (!visible.length) return;
+          visible.sort(function (a, b) { return b.intersectionRatio - a.intersectionRatio; });
+          mark(visible[0].target.id);
+        }, { rootMargin: "-20% 0px -60% 0px", threshold: [0, 0.25, 0.5, 1] });
+        observed.forEach(function (section) { observer.observe(section); });
+        if (observed[0]) mark(observed[0].id);
+      }
+
+      initNav();
+
 
       function buttons() {
         return Array.prototype.slice.call(document.querySelectorAll("[data-zh-toggle]"));
