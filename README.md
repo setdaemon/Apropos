@@ -5,7 +5,3 @@ This repository holds the Apropos article archive. Each article is English text,
 Open `apropos.html` to read the archive.
 
 `index.html` is the home page linking to the two archives.
-
-## Publishing a new article
-
-To insert a new chapter into `apropos.html` and push it to `main`, see [scripts/README.md](scripts/README.md).
