@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Epoch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f3eee4;
+      --paper-deep: #ebe4d6;
+      --ink: #1c1814;
+      --ink-soft: #3a342c;
+      --ink-mute: #6e675c;
+      --zh: #524c44;
+      --rule: #d6cdb8;
+      --accent: #8a3d32;
+      --accent-soft: #a0554a;
+      --focus: #8a3d32;
+      --measure: 60ch;
+      --page: var(--measure);
+      --font-en: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      --font-zh: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+      --nav-width: 17.75rem;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #1e1b17;
+        --paper-deep: #161410;
+        --ink: #ece6da;
+        --ink-soft: #d4cdc0;
+        --ink-mute: #9a9286;
+        --zh: #c4bdb0;
+        --rule: #3d382f;
+        --accent: #c57a6e;
+        --accent-soft: #d49288;
+        --focus: #d49288;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      font-size: 18px;
+      -webkit-text-size-adjust: 100%;
+      color-scheme: light dark;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(ellipse 80% 40% at 50% -8%, color-mix(in srgb, var(--paper-deep) 55%, transparent), transparent 70%);
+      font-family: var(--font-en);
+      font-optical-sizing: auto;
+      font-weight: 400;
+      font-size: 1.05rem;
+      line-height: 1.66;
+      font-kerning: normal;
+      font-variant-ligatures: common-ligatures;
+      font-variant-numeric: lining-nums proportional-nums;
+      text-rendering: optimizeLegibility;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+      hyphenate-limit-chars: 7 3 3;
+      min-height: 100vh;
+    }
+
+    ::selection {
+      background: color-mix(in srgb, var(--accent) 22%, var(--paper));
+      color: var(--ink);
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 0.18em;
+      text-decoration-thickness: 1px;
+      text-decoration-color: color-mix(in srgb, var(--ink) 28%, transparent);
+    }
+    a:hover { text-decoration-color: var(--accent); }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+      appearance: none;
+    }
+    button:focus { outline: none; }
+    button:focus-visible {
+      outline: 1px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(var(--page), calc(100% - 2.6rem));
+      margin: 0 auto;
+      padding: 2.4rem 0 5.5rem;
+    }
+
+    .all-zh {
+      position: fixed;
+      top: 0.9rem;
+      right: 1rem;
+      z-index: 4;
+      font-family: var(--font-zh);
+      font-size: 0.68rem;
+      line-height: 1;
+      letter-spacing: 0.08em;
+      color: var(--ink-mute);
+      background: color-mix(in srgb, var(--paper-deep) 80%, var(--paper));
+      padding: 0.32em 0.58em 0.34em;
+      border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+      border-radius: 3px;
+    }
+    .all-zh:hover,
+    .all-zh[aria-expanded="true"] {
+      color: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+      background: color-mix(in srgb, var(--accent) 8%, var(--paper));
+    }
+
+    .masthead {
+      max-width: var(--measure);
+      padding: 0.4rem 0 1.6rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .masthead__name {
+      margin: 0;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      text-indent: 0.42em;
+      color: var(--ink);
+    }
+
+
+
+    .nav-toggle {
+      position: fixed;
+      top: 0.9rem;
+      left: 1rem;
+      z-index: 6;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45em;
+      font-size: 0.68rem;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+      background: color-mix(in srgb, var(--paper-deep) 80%, var(--paper));
+      padding: 0.36em 0.62em 0.38em;
+      border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+      border-radius: 3px;
+    }
+    .nav-toggle:hover,
+    .nav-toggle[aria-expanded="true"] {
+      color: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+      background: color-mix(in srgb, var(--accent) 8%, var(--paper));
+    }
+    .nav-toggle__mark {
+      display: block;
+      width: 0.72em;
+      height: 0.62em;
+      background:
+        linear-gradient(currentColor, currentColor) 0 0 / 100% 1px no-repeat,
+        linear-gradient(currentColor, currentColor) 0 50% / 100% 1px no-repeat,
+        linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+    }
+    body.is-nav-open .nav-toggle { visibility: hidden; }
+
+    .nav-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 7;
+      background: color-mix(in srgb, var(--ink) 22%, transparent);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    body.is-nav-open .nav-backdrop {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 8;
+      display: flex;
+      flex-direction: column;
+      width: min(var(--nav-width), 88vw);
+      height: 100%;
+      height: 100dvh;
+      color: var(--ink);
+      background: var(--paper-deep);
+      border-right: 1px solid var(--rule);
+      padding: 1.05rem 0 1.6rem;
+      overflow: auto;
+      transform: translateX(-105%);
+      visibility: hidden;
+      transition: transform 0.28s ease, visibility 0.28s ease;
+      hyphens: none;
+      -webkit-hyphens: none;
+    }
+    body.is-nav-open .nav {
+      transform: translateX(0);
+      visibility: visible;
+    }
+
+    .nav__head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin: 0 1.15rem 0.9rem;
+      padding: 0.15rem 0 0.85rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .nav__label {
+      margin: 0;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      text-indent: 0.28em;
+      color: var(--ink);
+    }
+    .nav__close {
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-mute);
+      padding: 0.15em 0.2em;
+    }
+    .nav__close:hover { color: var(--accent); }
+
+    .nav ol {
+      list-style: none;
+      margin: 0;
+      padding: 0 0.7rem;
+    }
+    .nav li { margin: 0; }
+    .nav a {
+      display: block;
+      text-decoration: none;
+      padding: 0.7rem 0.5rem;
+      border-radius: 3px;
+      color: var(--ink-soft);
+    }
+    .nav a:hover { background: color-mix(in srgb, var(--paper) 70%, transparent); }
+    .nav a.is-current {
+      color: var(--ink);
+      background: color-mix(in srgb, var(--paper) 85%, transparent);
+    }
+    .nav__no {
+      display: block;
+      margin: 0 0 0.22rem;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+    }
+    .nav__title {
+      display: block;
+      font-size: 0.92rem;
+      line-height: 1.4;
+    }
+    .nav time {
+      display: block;
+      margin-top: 0.28rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      color: var(--ink-mute);
+    }
+
+    @media (min-width: 70rem) {
+      .nav-backdrop { display: none; }
+      body.is-nav-open { padding-left: var(--nav-width); }
+    }
+
+    @media (max-width: 69.99rem) {
+      body.is-nav-open { overflow: hidden; }
+    }
+
+    .chapter {
+      padding: 3.1rem 0 0;
+    }
+    .chapter + .chapter {
+      margin-top: 2.4rem;
+      padding-top: 3.1rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .chapter__head {
+      max-width: var(--measure);
+      margin-bottom: 2.15rem;
+    }
+
+    .chapter__no {
+      margin: 0 0 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      color: var(--accent);
+    }
+
+    .chapter__title {
+      margin: 0;
+      font-size: clamp(1.65rem, 3.4vw, 2.15rem);
+      font-weight: 600;
+      font-optical-sizing: auto;
+      line-height: 1.22;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+    }
+
+    .chapter__date {
+      margin: 0.85rem 0 0;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      color: var(--ink-mute);
+    }
+
+    .chapter__title-zh {
+      margin: 0;
+      font-family: var(--font-zh);
+      font-size: 1.05rem;
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--zh);
+      max-width: var(--measure);
+    }
+
+    .body { max-width: var(--measure); }
+
+    .graf {
+      margin: 0 0 1.35em;
+    }
+    .graf:last-child { margin-bottom: 0; }
+    .graf.is-open { margin-bottom: 1.7em; }
+    .graf.is-open:last-child { margin-bottom: 0; }
+
+    .graf__en {
+      margin: 0;
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
+    .zh-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-zh);
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      line-height: 1;
+      padding: 0.16em 0.45em 0.18em;
+      margin-left: 0.55em;
+      border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+      border-radius: 3px;
+      color: var(--ink-mute);
+      background: color-mix(in srgb, var(--paper-deep) 75%, var(--paper));
+      vertical-align: 0.18em;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .chapter__title .zh-btn {
+      margin-left: 0.55em;
+      vertical-align: 0.28em;
+      font-size: 0.68rem;
+      padding: 0.2em 0.5em 0.22em;
+    }
+    .zh-btn:hover,
+    .zh-btn[aria-expanded="true"] {
+      color: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+      background: color-mix(in srgb, var(--accent) 9%, var(--paper));
+    }
+
+    .zh {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-top: 0;
+      transition:
+        grid-template-rows 0.28s ease,
+        opacity 0.22s ease,
+        margin-top 0.28s ease;
+    }
+    .zh__inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+    .zh p {
+      margin: 0;
+      font-family: var(--font-zh);
+      font-size: 0.95rem;
+      font-weight: 400;
+      line-height: 1.8;
+      color: var(--zh);
+      text-align: justify;
+    }
+
+    .is-open > .zh,
+    .chapter__head.is-open .zh {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 0.8em;
+    }
+
+    .chapter__head .zh {
+      max-width: var(--measure);
+    }
+    .chapter__head.is-open .zh {
+      margin-top: 0.65em;
+      margin-bottom: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .zh,
+      .nav,
+      .nav-backdrop { transition: none; }
+    }
+
+    .end {
+      margin: 3.4rem 0 0;
+      max-width: var(--measure);
+      border-top: 1px solid var(--rule);
+      padding-top: 1.15rem;
+    }
+    .end p {
+      margin: 0;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+    }
+
+    @media (max-width: 40rem) {
+      .graf__en,
+      .zh p { text-align: start; }
+      html { font-size: 17px; }
+      .wrap {
+        width: min(var(--page), calc(100% - 2rem));
+        padding-top: 3.2rem;
+      }
+      .all-zh {
+        top: 0.55rem;
+        right: 0.55rem;
+      }
+      .nav-toggle {
+        top: 0.55rem;
+        left: 0.55rem;
+      }
+    }
+
+    @media print {
+      :root {
+        --paper: #fff;
+        --ink: #111;
+        --ink-soft: #222;
+        --ink-mute: #444;
+        --zh: #333;
+        --rule: #bbb;
+        --accent: #5c2a24;
+      }
+      html { font-size: 11pt; }
+      body {
+        background: #fff;
+        color: #111;
+        hyphens: manual;
+      }
+      .wrap {
+        width: auto;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+      }
+      .all-zh,
+      .nav-toggle,
+      .nav-backdrop,
+      .nav,
+      .zh-btn { display: none; }
+      body.is-nav-open { padding-left: 0; overflow: visible; }
+      .zh { transition: none; }
+      a { text-decoration: none; }
+      .masthead { padding-top: 0; }
+    }
+  </style>
+</head>
+<body>
+  <button type="button" class="nav-toggle" id="toggle-nav" aria-expanded="false" aria-controls="site-nav">
+    <span class="nav-toggle__mark" aria-hidden="true"></span>
+    Contents
+  </button>
+  <button type="button" class="all-zh" id="toggle-all" aria-expanded="false">显示全部中文</button>
+
+  <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+  <aside class="nav" id="site-nav" aria-hidden="true">
+    <div class="nav__head">
+      <p class="nav__label">Contents</p>
+      <button type="button" class="nav__close" id="close-nav">Hide</button>
+    </div>
+    <nav aria-label="Articles">
+      <ol>
+        <li>
+          <a href="#how-was-the-150-million-kilometers-to-the-sun-measured">
+            <span class="nav__no">III</span>
+            <span class="nav__title">How Was the 150&nbsp;Million Kilometers to the Sun Measured?</span>
+            <time datetime="2026-12-05">5 December 2026</time>
+          </a>
+        </li>
+        <li>
+          <a href="#how-do-we-know-how-far-they-are">
+            <span class="nav__no">II</span>
+            <span class="nav__title">How Do We Know How Far They Are?</span>
+            <time datetime="2026-12-04">4 December 2026</time>
+          </a>
+        </li>
+        <li>
+          <a href="#are-we-seeing-the-universe-as-it-is-now">
+            <span class="nav__no">I</span>
+            <span class="nav__title">Are We Seeing the Universe as It Is Now?</span>
+            <time datetime="2026-12-04">4 December 2026</time>
+          </a>
+        </li>
+      </ol>
+    </nav>
+  </aside>
+
+  <div class="wrap">
+    <header class="masthead">
+      <p class="masthead__name">Epoch</p>
+    </header>
+
+    <main>
+      <!-- Newest chapter first. Insert later essays above the previous newest. -->
+      <article class="chapter" id="how-was-the-150-million-kilometers-to-the-sun-measured">
+        <header class="chapter__head">
+          <p class="chapter__no">III</p>
+          <h1 class="chapter__title">How Was the 150&nbsp;Million Kilometers to the Sun Measured?<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="title-zh-3">中文</button></h1>
+          <div class="zh" id="title-zh-3" role="region" lang="zh-Hans" aria-hidden="true">
+            <div class="zh__inner">
+              <p class="chapter__title-zh">日地这1.5亿公里，是怎么量出来的？</p>
+            </div>
+          </div>
+          <p class="chapter__date"><time datetime="2026-12-05">5 December 2026</time></p>
+        </header>
+
+        <div class="body">
+
+          <div class="graf">
+            <p class="graf__en">The last lesson made parallax clear: change your point of view, and something nearby jumps against a distant background; the smaller the jump, the farther away it is. Astronomy took that “distance between the eyes” and replaced it with the path Earth traces around the Sun. The Earth–Sun distance of about 150&nbsp;million kilometers thus became the lowest rung of the whole distance ladder.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="m1-zh">中文</button></p>
+            <div class="zh" id="m1-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>上一课把视差讲清楚了：换一个观察位置，近处的东西会在远处背景前跳一下；跳得越小，就离得越远。天文学把这根“两眼间距”，换成了地球绕太阳跑出的轨道。日地大约1.5亿公里，于是成了整把距离梯子最底下的那一级。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">The Sun, though, is not a nail in a wall, and there is no straight ruler stretched between us and it. Worse, the Sun is so bright that there are no background stars nearby to compare against, so it is hard to measure its parallax directly, the way one would for Mars or for a star. This lowest ruler was not obtained by sighting on the Sun itself.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="m2-zh">中文</button></p>
+            <div class="zh" id="m2-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>可太阳不是墙上的钉子，中间也没有一根拉得直的尺。更麻烦的是，太阳太亮，附近没有可供对照的背景星，很难像量火星或量恒星那样，直接对着它量视差。这根最底下的尺子，并不是盯着太阳本身量出来的。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">Another fact, already known, has to be held in view. Early in the seventeenth century, Kepler found a law of planetary motion: once a planet’s orbital period is known, its relative distance from the Sun is known as well. Venus, Earth, and Mars each have their place on this scale drawing; what the drawing still lacked was a true scale bar. Measure any one stretch in absolute units, and the whole Solar System can be converted into kilometers at a stroke.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="m3-zh">中文</button></p>
+            <div class="zh" id="m3-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>先要抓住另一件早已知道的事。开普勒在十七世纪初就找出了行星运动的一条规律：公转周期一确定，它到太阳的相对远近也就定了。金星、地球、火星在这张比例图上各有各的位置，只是整张图还缺一个真实的比例尺。只要把其中任何一段绝对距离量出来，整张太阳系就会一下子换成公里。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">In 1672, Mars came unusually close to Earth. Cassini stayed in Paris; Richer was sent to Cayenne, in South America. This time the two “eyes” were not the ends of Earth’s orbit, but two widely separated points on the Earth itself. The baseline became the size of the Earth—much easier to measure than the Earth–Sun distance. Each site measured Mars’s position against the background stars; the planet was slightly displaced, the same kind of geometry as switching eyes to look at a finger in the last lesson. Mars was then much closer than the Sun, so the jump was larger and easier to catch. Measure the Earth–Mars distance, scale back by the proportions already known, and the Earth–Sun distance follows. The figure they obtained was about 140&nbsp;million kilometers, a little smaller than today’s value, but it was the first time anyone could see clearly that the Solar System was far larger than many people had earlier imagined.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="m4-zh">中文</button></p>
+            <div class="zh" id="m4-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>1672年，火星走到离地球很近的位置。卡西尼留在巴黎，里歇被派到南美洲的卡宴。这时两只“眼睛”不再是地球轨道的两端，而是地球上相距很远的两个点。底边变成了地球本身的大小——这比日地距离好量得多。两地分别测量火星在恒星背景前的位置，它会稍微错开一点，和上一课里换眼睛看手指，是同一类几何。火星当时比太阳近得多，这一跳也更大，更容易抓住。量出地球到火星有多远，再按已经知道的比例往回推，日地距离就出来了。他们得到的数字大约是一亿四千万公里，比今天的值略小，却已经第一次让人看清：太阳系远比早先许多人想像的要大。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">A larger attempt came later. Venus sometimes crosses the Sun’s disk, a small black dot creeping over the face of the Sun. Observers far apart on Earth see slightly different paths, and the times of the crossing do not quite agree. In 1716 Halley set the method out clearly, but he himself would not live to see the transits of 1761 and 1769. In those two years, several countries sent expeditions to widely separated places on Earth to watch the same transit, hoping to measure this ruler more precisely. The method was sound, but as Venus was about to touch the Sun’s limb, the black disc seemed to draw out a little and cling, and the moment of contact became indistinct. This effect, later called the “black drop,” together with interference from the atmosphere and from the instruments, meant that the results reported from different sites did not tighten as much as had been hoped.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="m5-zh">中文</button></p>
+            <div class="zh" id="m5-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>后来还有一次规模更大的尝试。金星偶尔会从太阳圆面前面横穿而过，像一颗小黑点慢慢爬过日面。地球上相距很远的人，看到的路径会略有不同，穿过的时间也不完全一样。哈雷在1716年把这种方法写清楚，自己却赶不上1761年和1769年的凌日。那两年，好些国家派出远征队，到地球上相距很远的地方去看同一次凌日，想把这根尺子量得更准。方法是对的，可金星即将贴上日面边缘时，黑影会拉出一点粘连，接触的时刻变得模糊。这种后来被称为“黑滴”的现象，加上大气和仪器的干扰，让各地报上来的结果没有收得像预想的那么紧。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">For the next two hundred years, people went on tightening this ruler by the same parallax reasoning, and made more careful measurements of asteroids that come close to Earth. The figures drew nearer to today’s value, but different methods still differed a little, and all of them still depended on extremely small angles. What really changed the method of measurement was radar.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="m6-zh">中文</button></p>
+            <div class="zh" id="m6-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>此后两百年里，人们仍在用视差的思路收紧这根尺子，也对靠近地球的小行星做过更精细的测量。数字越来越接近今天的值，可不同方法给出的结果仍会彼此差一点，而且都还依赖极小的角度。真正换了一种量法的，是雷达。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">In 1961, Venus came close to Earth again. Laboratories in the United States, Britain, and the Soviet Union sent radio waves toward it and received the echoes that bounced back. Radio travels in vacuum at the same speed as light. Once the round-trip time is measured accurately, the distance from Earth to Venus in kilometers is known, and the scale of the whole drawing locks into place with it. The precision jumped at once to a matter of only a few hundred kilometers. Planetary radar and ranging from space probes have gone on tightening it since. In 2012, the International Astronomical Union defined the astronomical unit as a fixed length: exactly 149,597,870,700 meters. It is no longer a measured value still subject to revision, but a standard ruler held in common.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="m7-zh">中文</button></p>
+            <div class="zh" id="m7-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>1961年，金星再次靠近地球。美国、英国和苏联的几个实验室把无线电波打过去，再接收反射回来的回波。无线电在真空里和光走得一样快。往返时间一量准，地球到金星的公里数就出来了，整张比例图的尺度也跟着锁紧。精度一下子进到了只差几百公里的程度。此后的行星雷达和探测器测距还在继续收紧。到了2012年，国际天文学联合会把天文单位规定为一段固定的长度：正好149,597,870,700米。它不再是一个还要被改来改去的测量值，而成了一根大家共用的标准尺。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">This ruler is about equal to the average Earth–Sun distance, but Earth’s orbit is slightly elliptical, so the true distance still swings through the year: about 147&nbsp;million kilometers at its nearest, and about 152&nbsp;million at its farthest. The “about 150&nbsp;million kilometers” of the last lesson refers to this fixed scale, not to the instantaneous distance on any given day. Light takes 8&nbsp;minutes and 19&nbsp;seconds to cover one astronomical unit, which also matches the first lesson.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="m8-zh">中文</button></p>
+            <div class="zh" id="m8-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>这根尺大约相当于日地的平均距离，但地球轨道略扁，一年里的真实距离仍会上下摆动：近时大约1.47亿公里，远时大约1.52亿公里。上一课里那句“大约1.5亿公里”，说的就是这根被钉死的尺度，不是某一天的瞬时距离。光走完1个天文单位，需要8分19秒，也和第一课对得上。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">The baseline of parallax, then, is no longer a number we simply assume. The map of the Solar System at last has a true size in kilometers. The planets, though, are not pinned to a still drawing; they are always moving on their orbits. The next question is this: why do they neither fly off in all directions, nor fall straight into the Sun?<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="m9-zh">中文</button></p>
+            <div class="zh" id="m9-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>于是，视差那根底边不再是一个被假定的数。太阳系这张图，终于有了以公里计的真实大小。可行星并不是钉在一张静止的图上，它们一直在各自的轨道上跑。下一问是：它们为什么不会四散飞走，也不会一头栽进太阳？</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+      <article class="chapter" id="how-do-we-know-how-far-they-are">
+        <header class="chapter__head">
+          <p class="chapter__no">II</p>
+          <h1 class="chapter__title">How Do We Know How Far They Are?<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="title-zh-2">中文</button></h1>
+          <div class="zh" id="title-zh-2" role="region" lang="zh-Hans" aria-hidden="true">
+            <div class="zh__inner">
+              <p class="chapter__title-zh">这些远近，我们究竟是怎么知道的？</p>
+            </div>
+          </div>
+          <p class="chapter__date"><time datetime="2026-12-04">4 December 2026</time></p>
+        </header>
+
+        <div class="body">
+
+          <div class="graf">
+            <p class="graf__en">The last lesson gave distances for the Moon, the Sun, Proxima Centauri, the galactic center, and the Andromeda galaxy. Light, when it arrives, does not bring a note of how far it has come. Those figures come from a set of rulers that lock together.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="d1-zh">中文</button></p>
+            <div class="zh" id="d1-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>上一课说出了月亮、太阳、比邻星、银心和仙女星系各有多远。可光到达时并不会附上一张路程单。那些数字来自一串彼此咬合的尺子。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">The lowest of those rulers can be seen in a perfectly ordinary way. Hold out your arm, raise a finger, and close one eye, then the other. The finger jumps against a distant wall or a stand of trees. The finger has not moved; you have changed your point of view, and its direction against the farther background has changed. That shift in direction is called parallax. The distance between the eyes is fixed; the farther the finger is from your eyes, the smaller the jump.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="d2-zh">中文</button></p>
+            <div class="zh" id="d2-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>最底下那一把，可以用很日常的办法看清。伸出手臂，竖起一根手指，先闭左眼，再闭右眼。手指会在远处的墙或树丛前跳一下。不是手指在动，是你换了一个观察位置，它相对更远背景的方向就变了。这个方向上的偏移叫做视差。两眼之间的距离是固定的，手指离眼睛越远，跳得就越小。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">Astronomers do the same thing, except that the two eyes become two positions on Earth’s orbit, six months apart. In that half year the Earth has gone to the other side of the Sun, and the two observations are separated by about 300&nbsp;million kilometers. A star traces a tiny back-and-forth against a still more distant background; half of that swing is exactly the angle subtended by the radius of Earth’s orbit as seen from the star, and it is this half-angle that is called the star’s parallax. The angle is so small that it is counted in arcseconds: divide a full circle into 360 degrees, and each degree into 3,600 parts; one of those parts is one arcsecond. The parallaxes of nearby stars are often smaller still.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="d3-zh">中文</button></p>
+            <div class="zh" id="d3-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>天文学家做的是同一件事，只是把两只眼睛换成地球轨道上相隔半年的两个位置。半年里地球绕到太阳另一侧，两次观察之间隔着大约三亿公里。恒星会在更远的星空背景前画出极小的来回；这个来回的一半，正好等于从那颗星看地球轨道半径所张的角，这个半角才叫做它的视差。夹角小到要用「角秒」来数：把一周分成360度，每度再切成3600份，其中一份就是1角秒。附近恒星的视差，常常比这还小。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">There is a unit defined for just this purpose: the parsec. If a star’s parallax is exactly one arcsecond, its distance is one parsec, about 3.26 light-years. Distance and parallax are inversely proportional; halve the angle, and the path doubles. Proxima Centauri has a parallax of about 0.77 arcseconds, which comes to about 4.2 light-years, matching the last lesson. The virtue of this ruler is that it is almost pure geometry: measure the angle, and the distance is fixed.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="d4-zh">中文</button></p>
+            <div class="zh" id="d4-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>有一个专门为此定下的单位：秒差距。一颗星的视差如果恰好是1角秒，距离就是1秒差距，大约等于3.26光年。距离和视差成反比，夹角减半，路就加倍。比邻星的视差大约是0.77角秒，折下来大约4.2光年，和上一课对得上。这把尺子的好处是，它几乎就是几何：量出这个角，距离就定了。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">Geometry, unfortunately, has a limit. The farther the star, the weaker the jump. Earth’s atmosphere smears angles this small; even when a telescope is sent into space, as with the European Space Agency’s Gaia satellite, which has measured the positions of many stars to extremely fine angles, reliable parallax still has a range. At the galactic center, some 27,000 light-years away, you can no longer pin down a whole number by changing your vantage point alone. The Andromeda galaxy, about 2.5&nbsp;million light-years out, is largely beyond the reach of this geometric ruler. The next one has to be fitted on.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="d5-zh">中文</button></p>
+            <div class="zh" id="d5-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>可惜几何有尽头。星越远，那一下跳动越弱。地面大气会把如此微小的角度搅糊；即便把望远镜送进太空，像欧洲空间局的盖亚卫星那样把许多恒星的位置测到极其微小的角度，可靠的视差仍有范围。到了银心那种大约两万七千光年的地方，已经不能单靠换位置观察钉死一个整数。大约250万光年外的仙女星系，这把几何尺基本够不着。必须接上下一把。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">The next ruler depends on another property of light: the same lamp looks dimmer when you carry it farther away. Double the distance, and the light is spread over a sphere four times as large, so it looks about a quarter as bright. Turn that around: if you already know how bright the lamp really is, and you see how dim it looks now, you can work out how far it is. In astronomy, objects whose intrinsic brightness is known, at least roughly, are called standard candles.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="d6-zh">中文</button></p>
+            <div class="zh" id="d6-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>下一把靠的是光的另一条性质：同样一盏灯，拿远了就会变暗。距离加倍，灯光摊在大了四倍的球面上，看起来大约就暗到四分之一。反过来，假如事先知道这盏灯本来有多亮，再看它现在显得有多暗，就能推出它有多远。天文学把这类本身亮度大致知道的天体，叫做标准烛光。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">But how do you know how bright an unfamiliar star is supposed to be? In 1912, Henrietta Leavitt at the Harvard College Observatory measured 25 Cepheid variables in the Small Magellanic Cloud. These stars brighten and fade in a steady rhythm. She found a simple relation: the longer the period, the brighter the star truly is. The crucial point is that they all lie in the same cloud, at much the same distance, so the differences in how bright they look are mainly differences in how bright they really are. Measure how fast one varies, and you can estimate its intrinsic brightness; compare that with how bright it appears, and the distance follows.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="d7-zh">中文</button></p>
+            <div class="zh" id="d7-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>可一颗陌生的星，你怎么知道它本来该有多亮？1912年，哈佛天文台的莱维特在小麦哲伦云里测量了25颗造父变星。这些星会按稳定的节奏变亮变暗。她发现一个简单关系：周期越长的，本身就越亮。关键在于，它们待在同一片云里，远近差不多，看上去的明暗差别，主要就是真亮真暗的差别。于是，量出它变化的快慢，就能估出固有亮度，再和看上去的亮度一比，距离就出来了。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">To set the scale of this ruler accurately, you still need some Cepheids whose distances have already been measured by parallax. The rulers are joined one section at a time. In 1923, Edwin Hubble identified a Cepheid in the Andromeda galaxy that later came to be called V1, with a period of about 31.4 days. On the scale then in use, the distance he obtained was of the order of a million light-years, already enough to show that the fuzzy patch was not a wisp of mist inside the Milky Way, but another galaxy. Today we say about 2.5&nbsp;million light-years, a larger figure than his, because the calibration was later revised. The method was right; the scale would still be tightened by later measurements. The farther rulers take their scale from the nearer ones, and an error early on is magnified farther out.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="d8-zh">中文</button></p>
+            <div class="zh" id="d8-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>这把尺子要把刻度定准，仍需一些已经用视差量过的造父变星来校准。尺子是一节节接上去的。1923年，哈勃在仙女星系里认出一颗后来称作V1的造父变星，周期大约31.4天。按当时的刻度，他得出的距离大约是一百万光年量级，已经足以说明那团模糊光斑不是银河系里的一缕雾，而是另一个星系。今天我们说大约250万光年，比他当时的数字大，是因为校准后来被修正过。方法对了，刻度还会被后来的测量拧得更准。越远的尺子越要靠较近的尺子给刻度，前面若有偏差，后面会被放大。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">Farther still, even individual Cepheids become too faint to see. This is where Type Ia supernovae come in: the final outburst of certain white-dwarf systems, whose peak intrinsic brightness is roughly similar, and which, after some correction for the rhythm of their rise and fade, can serve as brighter candles that reach farther. Still farther out, the lines in a galaxy’s spectrum are seen to shift as a whole toward the red. For galaxies that are not too distant, this redshift increases roughly with distance. That is a present observational fact, and a way of stretching the ruler farther still. Converting a redshift into an exact number of kilometers, though, is not as direct as measuring a parallax. It is tangled up with the expansion of the universe, and some of the figures are still being cross-checked by different methods, and have not yet been fully closed. That is a story for later.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="d9-zh">中文</button></p>
+            <div class="zh" id="d9-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>再远一些，连单独的造父变星也看不清了。这时会用到一类叫做Ia型的超新星：某些白矮星系统走到尽头时的大爆发，最亮时的固有亮度大致相近，再按变亮变暗的节奏做些校正，就可以当作更亮、也更远的烛光。至于再往外，人们会看到星系光谱里的线条整体向红端移动。对不太远的星系，这个红移大体随着距离增大，这是当前的观测事实，也是把尺子伸向更远处的办法。不过，把红移翻译成精确的公里数，并不像量视差那么直接，它和宇宙在膨胀这件事缠在一起，其中有些数字仍在被不同方法互相核对，尚未完全收口。那是后话。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">So those distances are not labels that fell out of the sky. Nearby, we use the geometric shift that appears when we change our vantage point; farther on, candles whose intrinsic brightness we know; farther still, redshift. Each section calibrates the next. That is why the distance to the galactic center still carries an uncertainty.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="d10-zh">中文</button></p>
+            <div class="zh" id="d10-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>所以，那些「多远」并不是天上掉下来的标签。近处靠换位置看到的几何偏转，再远靠知道固有亮度的烛光，更远才用上红移。一节校准下一节。正因如此，银心的距离才会带着不确定度。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">One baseline, all this while, has been taken as known. The distance between the eyes, in the parallax measurement, becomes, at astronomical scales, the Earth’s orbit around the Sun. The Earth–Sun distance of about 150&nbsp;million kilometers in the last lesson is the lowest rung of the whole ladder. How, then, was that rung itself measured?<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="d11-zh">中文</button></p>
+            <div class="zh" id="d11-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>说到这里，有一根底边一直被我们当作已知：视差用的那条两眼之间的距离，换成天文尺度，就是地球绕太阳的轨道。上一课里大约1.5亿公里的日地距离，是整把梯子最底下的那一级。它自己，又是怎么被量准的？</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+      <article class="chapter" id="are-we-seeing-the-universe-as-it-is-now">
+        <header class="chapter__head">
+          <p class="chapter__no">I</p>
+          <h1 class="chapter__title">Are We Seeing the Universe as It Is Now?<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="title-zh-1">中文</button></h1>
+          <div class="zh" id="title-zh-1" role="region" lang="zh-Hans" aria-hidden="true">
+            <div class="zh__inner">
+              <p class="chapter__title-zh">我们看见的，是此刻的宇宙吗？</p>
+            </div>
+          </div>
+          <p class="chapter__date"><time datetime="2026-12-04">4 December 2026</time></p>
+        </header>
+
+        <div class="body">
+
+          <div class="graf">
+            <p class="graf__en">On a summer night a flash of lightning appears in the distance, and the thunder always comes late. Everyone knows why: sound is slow. Light, though, seems too fast to be going anywhere. Someone across the room turns their head, and you see it almost at once. It is easy, then, to feel that the Moon, the Sun, and the stars are all happening now, and that you have simply looked up in time to catch them.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="n1-zh">中文</button></p>
+            <div class="zh" id="n1-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>夏天的晚上，远处闪过一道电光，雷声却总是迟到。人人都懂：声音走得慢。光呢？光看起来快得不像在赶路。房间对面的人一转头，你几乎同时看见。于是也很容易觉得，天上的月亮、太阳、星星，都是此刻正在发生的事，只是刚好被你抬头撞见。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">It isn’t so. Light takes time as well. It is simply so fast that, over the distances we have on the ground, the delay is too small to notice. Once you leave the Earth, that unnoticed lag becomes a real wait.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="n2-zh">中文</button></p>
+            <div class="zh" id="n2-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>不是的。光也需要时间。只是它太快，在地面这点距离里，延迟小到你没法察觉。一出地球，这点“来不及察觉”就会变成真正的等待。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">Start with the Moon. Its average distance from us is about 384,000 kilometers. Sunlight reflected from its surface takes about 1.3 seconds to reach your eyes. The face you see is the Moon of a little more than a second ago. If someone on the lunar surface suddenly raised a hand, you would have to wait that same second or so before you saw it go up. The Moon’s orbit is not a perfect circle, so the path stretches and shrinks a little, but the light time is always a little more than a second: no longer instantaneous, yet still as short as a blink.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="n3-zh">中文</button></p>
+            <div class="zh" id="n3-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>先看月亮。它离我们平均大约三十八万四千公里。它表面反射的阳光，要花大约1.3秒才进得了你的眼睛。你看见的那张脸，是一秒多以前的月亮。若此时月面上有人突然举起一只手，你也要等这一秒多，才能看见手举起来。月亮的轨道不是正圆，这段路程会稍稍伸缩，但光时总在一秒出头：已经不是瞬间，却也短得像一次眨眼。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">The Sun is farther. It is about 150&nbsp;million kilometers away, and light takes 8&nbsp;minutes and 19&nbsp;seconds to cover the distance. The warmth on your face, the patch of light on the windowsill, both set out from the Sun a little more than eight minutes ago. If a flare brightened on the Sun this instant, we would have to wait just as long to see it. Earth’s orbit is slightly elliptical, so that interval can vary by about ten seconds, but the fact of an eight-minute delay does not go away.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="n4-zh">中文</button></p>
+            <div class="zh" id="n4-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>太阳更远。它离我们大约1.5亿公里，光走完这段路需要8分19秒。你脸上这点暖意，窗台上那块光斑，都是八分多钟前从太阳出发的。太阳此刻若亮起一片耀斑，我们也要再等这么久才会看见。地球的轨道略扁，这段时间会差上十来秒，可“晚到八分多钟”这件事，变不掉。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">Farther out, the wait stretches. Jupiter and Earth travel their own orbits, now closer, now farther apart. Light from Jupiter reaches Earth in about 33 minutes at its nearest, and nearly 54 minutes at its farthest. The striped planet in the telescope is not Jupiter as it is this moment. The same is true of a probe that has flown out that far: radio commands from the ground travel at the speed of light, so the people in the control room are always speaking to a spacecraft as it was several tens of minutes ago, and must wait just as long for a reply.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="n5-zh">中文</button></p>
+            <div class="zh" id="n5-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>再往外，等待就拉长了。木星和地球各走各的轨道，彼此忽近忽远。光从木星传到地球，近时大约33分钟，远时将近54分钟。望远镜里那颗带条纹的大行星，不是此刻的木星。飞到那一带的探测器也一样：地面发出的无线电指令以光速前进，控制室里的人，其实一直在对几十分钟前的飞船说话，再等同样久，才能听到一句回音。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">Only beyond the Solar System do other stars come into the picture. The nearest one to the Sun is Proxima Centauri, about 4.2 light-years away. A light-year is not a span of time; it is the distance light can travel in a year. The name itself is a reminder: to look at a star is to look at its past. The letter you are opening now was sent a little more than four years ago.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="n6-zh">中文</button></p>
+            <div class="zh" id="n6-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>走出太阳系，才轮到别的恒星。离太阳最近的一颗叫比邻星，大约4.2光年。“光年”不是一段时间，而是光在一年里能走完的路程。所以这个名字本身就在提醒你：看一颗星，就是在看它的过去。你此刻拆开的，是它四年多以前寄出的信。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">Our own Milky Way is far larger still. The Solar System does not sit at the galactic center, but out toward one side. The distance to the center is about 27,000 light-years—a rough figure from the better geometric measurements we have now, still with some uncertainty, and not a number to treat as fixed. Looking in that direction, you are receiving light that set out twenty or thirty thousand years ago. Written history had not yet begun.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="n7-zh">中文</button></p>
+            <div class="zh" id="n7-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>我们自己的银河系还要大得多。太阳系并不住在银心，而在偏外的一侧。到银心大约两万七千光年——这是目前较好的几何测量给出的大致距离，仍有一定不确定度，不必当成一个钉死的整数。朝那个方向看，你接收到的是两三万年前出发的光。有文字的历史那时还没开始。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">A little farther, in a place dark enough, you can sometimes see a faint, fuzzy patch without a telescope. That is the Andromeda galaxy, about 2.5&nbsp;million light-years away, and the nearest large galaxy to our own. In that soft smudge is Andromeda as it was two and a half million years ago. What it is doing at this moment has not yet arrived.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="n8-zh">中文</button></p>
+            <div class="zh" id="n8-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>再远一点，在足够暗的地方，不用望远镜有时也能看见一块淡淡的模糊光斑。那是仙女星系，大约250万光年以外，也是离我们最近的大星系。那一小片柔光里，是两百五十万年前的样子。它此刻正在做什么，那批光还没有走到这里。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">So the night sky is not a group portrait of the present. It is more like a sheaf of letters from different years, opened all at once: some written a second ago, some eight minutes ago, some half an hour or four years ago, and the farther ones twenty or thirty thousand years ago, or more than two million. The eye can see them together; the moments they set out are not the same. To look farther out is to look farther back.<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="n9-zh">中文</button></p>
+            <div class="zh" id="n9-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>所以，夜空并不是一张“现在”的合影。它更像许多不同年代的来信，在同一瞬间一并被你拆开：有的写于一秒前，有的写于八分钟前，有的写于半小时前、四年前，更远的写于两三万年前、两百多万年前。眼睛可以同时看见它们，它们出发的时刻却并不相同。往远处看，就是在往回看。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="graf">
+            <p class="graf__en">By now another question may already have slipped in. The Moon, the Sun, Proxima, Andromeda: we speak of their distances as if we were sure of them, and only then turn those distances into time. But light does not arrive with a note of how far it has come. The next question, perhaps, is this: how do we actually know how far they are?<button type="button" class="zh-btn" data-zh-toggle aria-expanded="false" aria-controls="n10-zh">中文</button></p>
+            <div class="zh" id="n10-zh" role="region" lang="zh-Hans" aria-hidden="true">
+              <div class="zh__inner">
+                <p>说到这里，有一件事也许已经悄悄冒了出来。月亮、太阳、比邻星、仙女星系，我们好像都很有把握地说出它们有多远，于是才把路程换成了时间。可光到达的时候，并不会附上一张路程单。下一问也许就是：这些远近，我们究竟是怎么知道的？</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </article>
+    </main>
+
+    <footer class="end">
+      <p>Epoch</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var allBtn = document.getElementById("toggle-all");
+      var nav = document.getElementById("site-nav");
+      var navBtn = document.getElementById("toggle-nav");
+      var closeBtn = document.getElementById("close-nav");
+      var backdrop = document.getElementById("nav-backdrop");
+      var wide = window.matchMedia("(min-width: 70rem)");
+      var navKey = "epoch-nav";
+
+      function setNav(open) {
+        document.body.classList.toggle("is-nav-open", open);
+        navBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        nav.setAttribute("aria-hidden", open ? "false" : "true");
+        if (backdrop) backdrop.hidden = !open || wide.matches;
+        if ("inert" in nav) nav.inert = !open;
+        try { localStorage.setItem(navKey, open ? "open" : "closed"); } catch (err) {}
+      }
+
+      function readNavPref() {
+        try { return localStorage.getItem(navKey); } catch (err) { return null; }
+      }
+
+      function initNav() {
+        var saved = readNavPref();
+        if (saved === "open") setNav(true);
+        else if (saved === "closed") setNav(false);
+        else setNav(wide.matches);
+      }
+
+      navBtn.addEventListener("click", function () {
+        setNav(!document.body.classList.contains("is-nav-open"));
+      });
+      closeBtn.addEventListener("click", function () {
+        setNav(false);
+        navBtn.focus();
+      });
+      backdrop.addEventListener("click", function () {
+        setNav(false);
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && document.body.classList.contains("is-nav-open")) {
+          setNav(false);
+          navBtn.focus();
+        }
+      });
+      nav.addEventListener("click", function (event) {
+        var link = event.target.closest("a[href^='#']");
+        if (!link) return;
+        if (!wide.matches) setNav(false);
+      });
+      if (wide.addEventListener) wide.addEventListener("change", function () {
+        if (backdrop) backdrop.hidden = !document.body.classList.contains("is-nav-open") || wide.matches;
+      });
+
+      var navLinks = Array.prototype.slice.call(nav.querySelectorAll("a[href^='#']"));
+      if ("IntersectionObserver" in window && navLinks.length) {
+        var observed = navLinks.map(function (link) {
+          return document.querySelector(link.getAttribute("href"));
+        }).filter(Boolean);
+        var currentId = null;
+        function mark(id) {
+          if (id === currentId) return;
+          currentId = id;
+          navLinks.forEach(function (link) {
+            link.classList.toggle("is-current", link.getAttribute("href") === "#" + id);
+          });
+        }
+        var observer = new IntersectionObserver(function (entries) {
+          var visible = entries.filter(function (entry) { return entry.isIntersecting; });
+          if (!visible.length) return;
+          visible.sort(function (a, b) { return b.intersectionRatio - a.intersectionRatio; });
+          mark(visible[0].target.id);
+        }, { rootMargin: "-20% 0px -60% 0px", threshold: [0, 0.25, 0.5, 1] });
+        observed.forEach(function (section) { observer.observe(section); });
+        if (observed[0]) mark(observed[0].id);
+      }
+
+      initNav();
+
+
+      function buttons() {
+        return Array.prototype.slice.call(document.querySelectorAll("[data-zh-toggle]"));
+      }
+
+      function setOpen(btn, open) {
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        var id = btn.getAttribute("aria-controls");
+        var panel = id ? document.getElementById(id) : null;
+        var host = btn.closest(".graf, .chapter__head");
+        if (host) host.classList.toggle("is-open", open);
+        if (panel) {
+          panel.setAttribute("aria-hidden", open ? "false" : "true");
+          if ("inert" in panel) panel.inert = !open;
+        }
+      }
+
+      function allAreOpen() {
+        var list = buttons();
+        return list.length > 0 && list.every(function (btn) {
+          return btn.getAttribute("aria-expanded") === "true";
+        });
+      }
+
+      function syncAll() {
+        var open = allAreOpen();
+        allBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        allBtn.textContent = open ? "隐藏全部中文" : "显示全部中文";
+      }
+
+      document.addEventListener("click", function (event) {
+        var btn = event.target.closest("[data-zh-toggle]");
+        if (!btn) return;
+        setOpen(btn, btn.getAttribute("aria-expanded") !== "true");
+        syncAll();
+      });
+
+      allBtn.addEventListener("click", function () {
+        var open = !allAreOpen();
+        buttons().forEach(function (btn) { setOpen(btn, open); });
+        syncAll();
+      });
+    })();
+  </script>
+</body>
+</html>
