@@ -128,7 +128,7 @@
     }
 
     .archives {
-      margin: 2.6rem 0 0;
+      margin: 2.4rem 0 0;
       max-width: var(--measure);
     }
 
@@ -136,15 +136,31 @@
       list-style: none;
       margin: 0;
       padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
     }
 
-    .archives li + li {
-      margin-top: 1.7rem;
-      padding-top: 1.7rem;
-      border-top: 1px solid var(--rule);
+    .archives li { margin: 0; }
+
+    .entry {
+      display: block;
+      text-decoration: none;
+      padding: 1.05rem 1.15rem 1.05rem;
+      border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+      border-radius: 3px;
+      background: color-mix(in srgb, var(--paper-deep) 80%, var(--paper));
+      color: var(--ink);
+    }
+    .entry:hover {
+      text-decoration: none;
+      color: var(--ink);
+      border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+      background: color-mix(in srgb, var(--accent) 8%, var(--paper));
     }
 
-    .archives a {
+    .entry__name {
+      display: block;
       font-weight: 500;
       font-size: 1.15rem;
       line-height: 1.35;
@@ -219,14 +235,18 @@
       <nav class="archives" aria-label="Archives">
         <ul>
           <li>
-            <a href="apropos.html">Apropos</a>
-            <span class="entry__en">daily essays</span>
-            <span class="entry__zh" lang="zh-Hans">每日文章</span>
+            <a class="entry" href="apropos.html">
+              <span class="entry__name">Apropos</span>
+              <span class="entry__en">daily essays</span>
+              <span class="entry__zh" lang="zh-Hans">每日文章</span>
+            </a>
           </li>
           <li>
-            <a href="epoch.html">Epoch</a>
-            <span class="entry__en">a course on the universe</span>
-            <span class="entry__zh" lang="zh-Hans">宇宙课</span>
+            <a class="entry" href="epoch.html">
+              <span class="entry__name">Epoch</span>
+              <span class="entry__en">a course on the universe</span>
+              <span class="entry__zh" lang="zh-Hans">宇宙课</span>
+            </a>
           </li>
         </ul>
       </nav>

@@ -233,7 +233,7 @@
 
     .nav__head {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
       margin: 0 1.15rem 0.9rem;
@@ -251,26 +251,31 @@
     }
     .nav__tools {
       display: flex;
-      align-items: baseline;
-      gap: 0.7rem;
+      align-items: center;
+      gap: 0.4rem;
     }
     .nav__close,
     .nav__head a.nav__home {
+      display: inline-flex;
+      align-items: center;
       font-size: 0.68rem;
-      letter-spacing: 0.08em;
-      color: var(--ink-mute);
-      padding: 0.15em 0.2em;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       text-decoration: none;
-    }
-    .nav__head a.nav__home {
-      display: inline;
-      border-radius: 0;
-      background: none;
+      white-space: nowrap;
+      color: var(--ink-mute);
+      background: var(--paper);
+      padding: 0.36em 0.62em 0.38em;
+      border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+      border-radius: 3px;
     }
     .nav__close:hover,
     .nav__head a.nav__home:hover {
       color: var(--accent);
-      background: none;
+      border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+      background: color-mix(in srgb, var(--accent) 8%, var(--paper));
       text-decoration: none;
     }
 
@@ -641,9 +646,10 @@
         var raw = localStorage.getItem("apropos-measure");
         if (raw == null || !/^\d+$/.test(raw)) return;
         var n = parseInt(raw, 10);
-        if (n >= 45 && n <= 80) {
-          document.documentElement.style.setProperty("--measure", n + "ch");
-        }
+        if (n < 60) n = 60;
+        if (n > 120) n = 120;
+        document.documentElement.style.setProperty("--measure", n + "ch");
+        if (String(n) !== raw) localStorage.setItem("apropos-measure", String(n));
       } catch (err) {}
     })();
   </script>
@@ -690,7 +696,7 @@
         <label class="measure__label" for="column-width">Width</label>
         <span class="measure__value"><span id="column-width-value">60</span><span class="measure__unit">ch</span></span>
       </div>
-      <input class="measure__range" id="column-width" type="range" min="45" max="80" step="1" value="60" aria-valuetext="60 characters">
+      <input class="measure__range" id="column-width" type="range" min="60" max="120" step="1" value="60" aria-valuetext="60 characters">
     </div>
   </aside>
 
@@ -1001,7 +1007,8 @@
           var raw = localStorage.getItem(measureKey);
           if (raw == null || !/^\d+$/.test(raw)) return null;
           var n = parseInt(raw, 10);
-          if (n < 45 || n > 80) return null;
+          if (n < 60) n = 60;
+          if (n > 120) n = 120;
           return n;
         } catch (err) {
           return null;
@@ -1021,7 +1028,7 @@
       }
 
       var savedMeasure = readMeasure();
-      applyMeasure(savedMeasure == null ? 60 : savedMeasure, false);
+      applyMeasure(savedMeasure == null ? 60 : savedMeasure, savedMeasure != null);
       if (measureInput) {
         measureInput.addEventListener("input", function () {
           applyMeasure(parseInt(measureInput.value, 10), true);
